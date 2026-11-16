@@ -6,12 +6,13 @@ class User(SQLModel):
     last_name: str
     email: str
  
-    
+class UserCreate(User):
+    password: str
+    conpassword: str
 
 class UserRegister(User,table=True):
     id: int | None = Field(default=None, primary_key=True)
-    password:str
-    conpassword:str
+   
 
 
 

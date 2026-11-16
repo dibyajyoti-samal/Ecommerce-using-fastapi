@@ -12,7 +12,12 @@ async def lifespan(app:lifespan):
     print("Stop")
 
 app = FastAPI(lifespan=lifespan)
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],          # tighten for production
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 app.include_router(Users.router,prefix="/User",tags=["UsersAPI"])
 
     
