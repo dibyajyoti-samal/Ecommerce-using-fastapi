@@ -1,19 +1,14 @@
-from sqlmodel import SQLModel,create_engine,Session
+from pymongo import AsyncMongoClient
+from pymongo.asynchronous.database import AsyncDatabase
 from typing import Annotated
 from fastapi import Depends
-db_name="Users.db"
-db_url=f"sqlite:///{db_name}"
-connect_args={"check_same_thread":False}
+MONGO_URL="mongodb://localhost:27017/"
 
-engine=create_engine(db_url,connect_args=connect_args)
+client = AsyncMongoClient(MONGO_URL)
+database: AsyncDatabase = client["Users_db"]
+user_collection= database["users"]
 
-async def creat_db_and_table():
-    SQLModel.metadata.create_all(engine)
+async def get_db()-> AsyncDatabase:
+    return database
 
-async def get_db_session():
-    with Session (engine) as session:
-        yield session
-
-SessionDep=Annotated[Session,Depends(get_db_session)]
-
-
+DB_Session= Annotated[AsyncDatabase,Depends(get_db)]

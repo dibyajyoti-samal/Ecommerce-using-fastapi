@@ -1,7 +1,7 @@
-from sqlmodel import SQLModel, Field
+from pydantic import BaseModel
 
 
-class User(SQLModel):
+class User(BaseModel):
     first_name: str
     last_name: str
     email: str
@@ -9,10 +9,6 @@ class User(SQLModel):
 class UserCreate(User):
     password: str
     conpassword: str
-
-class UserRegister(User,table=True):
-    id: int | None = Field(default=None, primary_key=True)
-   
 
 
 

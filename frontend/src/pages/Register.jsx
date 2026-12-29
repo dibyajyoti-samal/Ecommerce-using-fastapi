@@ -22,7 +22,7 @@ export default function Register() {
     try {
       const user = await registerUser(form);
       signIn(user);
-      navigate("/profile");
+      navigate("/login");
     } catch (err) {
       setError(err.message);
     } finally {
@@ -44,7 +44,7 @@ export default function Register() {
         {error && <p className="error" role="alert">{error}</p>}
         <button className="btn wide" disabled={busy}>{busy ? "Creating account…" : "Create account"}</button>
       </form>
-      <p className="muted">Already registered? <Link to="/profile">Look up your profile</Link></p>
+      <p className="muted">Already registered? <Link to="/login">Login here</Link></p>
     </main>
   );
 }

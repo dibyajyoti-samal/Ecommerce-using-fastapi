@@ -1,18 +1,16 @@
 from fastapi import APIRouter,Depends
-from app.models import UserRegister,UserCreate
-from app.database import SessionDep
-
+from typing import Annotated
+from app.models import UserCreate
+from app.database import DB_Session,user_collection
 router = APIRouter()
 
 
 @router.post("/register")
-async def register(data: UserCreate, session: SessionDep):
-    new_user = UserRegister(**data.model_dump())
-    session.add(new_user)
-    session.commit()
-    session.refresh(new_user)
-    return new_user
+async def register(data: UserCreate, session:DB_Session):
+   user_data = data.model_dump()
+   result = await user_collection.insert_one(user_data)
+   return {
+       "Message":"User created",
+       "User_id": str(result.inserted_id)
+   }
 
-@router.get("/getUser/{user_id}")
-async def get_user_detail(user_id: int, session: SessionDep):
-    return session.get(UserRegister, user_id)

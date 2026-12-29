@@ -31,6 +31,12 @@ export const registerUser = (data) =>
 // GET /User/getUser/{id}
 export const getUser = (id) => request(`/User/getUser/${id}`);
 
+// POST /User/login
+export const loginUser = (data) =>
+  request("/User/login", {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
 // GET /Product/  -- your Product router is empty today, so this falls back to
 // sample data. Once the endpoint exists the real list is used automatically.
 export async function getProducts() {
